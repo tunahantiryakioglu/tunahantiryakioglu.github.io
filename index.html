@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tunahan Tiryakioğlu — Security</title>
+  <meta name="description" content="Application & cloud security portfolio: projects, CTFs, events and write-ups.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top"><span class="prompt">~$</span> <span data-bind="handle"></span></a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#events">Events</a>
+        <a href="#writeups">Write-ups</a>
+        <a href="#skills">Skills</a>
+        <button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="eyebrow mono"><span class="dot"></span> <span data-bind="role"></span></p>
+      <h1 data-bind="name"></h1>
+      <p class="focus mono" id="focus"></p>
+      <p class="bio" data-bind="bio"></p>
+      <div class="hero-links" id="hero-links"></div>
+    </section>
+
+    <section id="projects" class="wrap section">
+      <div class="section-head">
+        <h2><span class="num mono">01</span> Projects</h2>
+        <div class="filters" id="project-filters"></div>
+      </div>
+      <div class="grid" id="project-list"></div>
+    </section>
+
+    <section id="events" class="wrap section">
+      <div class="section-head"><h2><span class="num mono">02</span> Events &amp; CTFs</h2></div>
+      <ol class="timeline" id="event-list"></ol>
+    </section>
+
+    <section id="writeups" class="wrap section">
+      <div class="section-head"><h2><span class="num mono">03</span> Write-ups</h2></div>
+      <div class="posts" id="post-list"></div>
+    </section>
+
+    <section id="skills" class="wrap section">
+      <div class="section-head"><h2><span class="num mono">04</span> Certifications &amp; Skills</h2></div>
+      <div class="two-col">
+        <div>
+          <h3 class="sub">Certifications</h3>
+          <ul class="certs" id="cert-list"></ul>
+        </div>
+        <div>
+          <h3 class="sub">Skills</h3>
+          <div id="skill-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p class="mono">© <span id="year"></span> <span data-bind="name"></span> · <a id="footer-email"></a></p>
+  </footer>
+
+  <script src="content/data.js"></script>
+  <script src="assets/main.js"></script>
+</body>
+</html>

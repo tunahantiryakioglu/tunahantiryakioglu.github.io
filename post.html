@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Write-up — Tunahan Tiryakioğlu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html"><span class="prompt">~$</span> <span data-bind="handle"></span></a>
+      <nav class="nav-links">
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#events">Events</a>
+        <a href="index.html#writeups">Write-ups</a>
+        <button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article">
+    <a class="back" href="index.html#writeups">← all write-ups</a>
+    <h1 id="post-title"></h1>
+    <p class="meta" id="post-meta"></p>
+    <div class="tags" id="post-tags"></div>
+    <article class="prose" id="post-body"><p class="empty">Loading…</p></article>
+  </main>
+
+  <footer class="wrap footer">
+    <p class="mono">© <span id="year"></span> <span data-bind="name"></span></p>
+  </footer>
+
+  <script src="content/data.js"></script>
+  <script src="assets/main.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+  <script>
+    (async function () {
+      const slug = new URLSearchParams(location.search).get("p") || "";
+      const meta = window.SITE.posts.find((p) => p.slug === slug);
+      const body = document.getElementById("post-body");
+      if (!meta || !/^[a-z0-9-]+$/i.test(slug)) {
+        document.getElementById("post-title").textContent = "Post not found";
+        body.innerHTML = '<p class="empty">This write-up does not exist.</p>';
+        return;
+      }
+      document.title = meta.title + " — " + window.SITE.profile.name;
+      document.getElementById("post-title").textContent = meta.title;
+      document.getElementById("post-meta").textContent = meta.date;
+      document.getElementById("post-tags").innerHTML = (meta.tags || [])
+        .map((t) => `<span class="tag ${t}">${t}</span>`).join("");
+      try {
+        const res = await fetch("posts/" + slug + ".md");
+        if (!res.ok) throw new Error(res.status);
+        const md = await res.text();
+        body.innerHTML = DOMPurify.sanitize(marked.parse(md));
+      } catch (e) {
+        body.innerHTML = '<p class="empty">Could not load posts/' + slug +
+          '.md. If you opened this file directly, run a local server instead (see README).</p>';
+      }
+    })();
+  </script>
+</body>
+</html>
